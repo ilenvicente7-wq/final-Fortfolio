@@ -1,0 +1,416 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ilen Vicente Portfolio</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e1b4b,#312e81);
+    color:white;
+    line-height:1.6;
+    overflow-x:hidden;
+}
+
+/* MAGICAL FLOATING BUTTERFLIES */
+
+.butterfly{
+    position:fixed;
+    font-size:35px;
+    opacity:0.7;
+    pointer-events:none;
+    z-index:999;
+    filter:drop-shadow(0 0 12px #c084fc);
+}
+
+.b1{left:5%;animation:fly1 18s linear infinite;}
+.b2{left:15%;animation:fly2 22s linear infinite;}
+.b3{left:30%;animation:fly3 20s linear infinite;}
+.b4{left:45%;animation:fly1 25s linear infinite;}
+.b5{left:60%;animation:fly2 17s linear infinite;}
+.b6{left:75%;animation:fly3 21s linear infinite;}
+.b7{left:85%;animation:fly1 19s linear infinite;}
+.b8{left:95%;animation:fly2 24s linear infinite;}
+
+@keyframes fly1{
+    0%{transform:translateY(100vh) translateX(0);}
+    50%{transform:translateY(40vh) translateX(50px);}
+    100%{transform:translateY(-120vh) translateX(-50px);}
+}
+
+@keyframes fly2{
+    0%{transform:translateY(100vh) translateX(0);}
+    50%{transform:translateY(30vh) translateX(-70px);}
+    100%{transform:translateY(-120vh) translateX(70px);}
+}
+
+@keyframes fly3{
+    0%{transform:translateY(100vh) rotate(0deg);}
+    50%{transform:translateY(50vh) rotate(180deg);}
+    100%{transform:translateY(-120vh) rotate(360deg);}
+}
+   
+/* HEADER */
+
+header{
+    background:#1e293b;
+    padding:15px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#38bdf8;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        text-shadow:0 0 5px #38bdf8;
+    }
+    to{
+        text-shadow:0 0 20px #c084fc;
+    }
+}
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:20px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#38bdf8;
+}
+
+/* SECTIONS */
+
+section{
+    padding:80px 8%;
+}
+
+h2{
+    color:#38bdf8;
+    margin-bottom:20px;
+    font-size:35px;
+}
+
+/* HERO */
+
+.hero{
+    min-height:90vh;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:40px;
+}
+
+.hero-text h1{
+    font-size:60px;
+    background:linear-gradient(to right,#60a5fa,#c084fc,#f9a8d4);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero-text p{
+    font-size:22px;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 24px;
+    background:#38bdf8;
+    color:black;
+    text-decoration:none;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+.btn:hover{
+    background:white;
+}
+
+.hero img{
+    width:300px;
+    border-radius:20px;
+    border:4px solid #38bdf8;
+}
+
+/* ABOUT */
+
+.about{
+    display:flex;
+    align-items:center;
+    gap:50px;
+}
+
+.about img{
+    width:250px;
+    border-radius:15px;
+}
+
+/* EDUCATION */
+
+.education{
+    background:rgba(255,255,255,0.08);
+    padding:30px;
+    border-radius:20px;
+}
+
+.education p{
+    margin:10px 0;
+}
+
+/* SKILLS */
+
+.skills{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:20px;
+}
+
+.skill{
+    background:rgba(255,255,255,0.08);
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    font-weight:bold;
+}
+
+.skill:hover{
+    background:#38bdf8;
+    color:black;
+}
+
+/* HOBBIES */
+
+.hobby-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.hobby-card{
+    background:rgba(255,255,255,0.08);
+    border-radius:20px;
+    overflow:hidden;
+    text-align:center;
+}
+
+.hobby-card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+.hobby-card h3{
+    padding:15px;
+    color:#38bdf8;
+}
+
+/* FOOTER */
+
+footer{
+    background:#1e293b;
+    text-align:center;
+    padding:40px;
+}
+
+footer a{
+    color:#38bdf8;
+    text-decoration:none;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    header{
+        flex-direction:column;
+        gap:10px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero,
+    .about{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .hero img,
+    .about img{
+        width:220px;
+    }
+
+    .hero-text h1{
+        font-size:40px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BUTTERFLIES -->
+
+<div class="butterfly b1">🦋</div>
+<div class="butterfly b2">🦋</div>
+<div class="butterfly b3">🦋</div>
+<div class="butterfly b4">🦋</div>
+<div class="butterfly b5">🦋</div>
+<div class="butterfly b6">🦋</div>
+<div class="butterfly b7">🦋</div>
+<div class="butterfly b8">🦋</div>
+
+<!-- HEADER -->
+
+<header>
+
+<div class="logo">🦋 ILE</div>
+
+<nav>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#education">Education</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#hobbies">Hobbies</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="hero-text">
+<p>Hello, I am</p>
+<h1>🦋 Ilen Obedencio Vicente 🦋</h1>
+<p>BSIT Student</p>
+<a href="#about" class="btn">Learn More</a>
+</div>
+
+<img src="images/profile.jpg" alt="Profile Picture">
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+<img src="images/about.jpg" alt="About Me">
+
+<div>
+<h2>About Me</h2>
+
+<p>
+I am a BSIT student passionate about technology,
+problem-solving, and web development. I enjoy learning
+new things and improving my skills to become a better developer.
+</p>
+
+</div>
+
+</section>
+
+<!-- EDUCATION -->
+
+<section class="education" id="education">
+
+<h2>Educational Attainment</h2>
+
+<p><strong>Elementary:</strong> Kalingayan Elementary School</p>
+<p><strong>High School:</strong> Bunawan National High School</p>
+<p><strong>Senior High School:</strong> Philsaga High School Foundation Inc.</p>
+<p><strong>College:</strong> Agusan del Sur State College of Agriculture and Technology (BSIT)</p>
+
+</section>
+
+<!-- HOBBIES -->
+
+<section id="hobbies">
+
+<h2>My Hobbies</h2>
+
+<div class="hobby-container">
+
+<div class="hobby-card">
+<img src="images/gaming.jpg" alt="Gaming">
+<h3>Playing Mobile Games</h3>
+</div>
+
+<div class="hobby-card">
+<img src="images/movie.jpg" alt="Movies">
+<h3>Watching Movies</h3>
+</div>
+
+<div class="hobby-card">
+<img src="images/music.jpg" alt="Music">
+<h3>Listening to Music</h3>
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<footer id="contact">
+
+<h2>Contact Me</h2>
+
+<p>📧 Email: ilenvicente407@gmail.com</p>
+
+<p>
+💻 GitHub:
+<a href="https://github.com/ilenvicente7-wq" target="_blank">
+github.com/ilenvicente7-wq
+</a>
+</p>
+
+<p>
+📘 Facebook:
+<a href="https://www.facebook.com/" target="_blank">
+Visit My Facebook
+</a>
+</p>
+
+<p style="margin-top:20px;">
+© 2026 Ilen Obedencio Vicente | BSIT Student
+</p>
+
+</footer>
+
+</body>
+</html>
